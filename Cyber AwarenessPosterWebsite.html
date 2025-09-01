@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cyber Awareness Poster</title>
+<meta name="description" content="One-page cyber awareness poster with tips on safe browsing, passwords, phishing, and device security." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg: #0f1226;
+--card: #171a39;
+--text: #e8ecff;
+--muted: #a8b0d6;
+--accent1:#6ae1ff; /* cyber blue */
+--accent2:#ff6ad5; /* magenta */
+--accent3:#6aff8a; /* green */
+--accent4:#ffd36a; /* yellow */
+--danger:#ff6a6a;
+--success:#7dff9b;
+--shadow: 0 10px 30px rgba(0,0,0,.35);
+--radius: 18px;
+--maxw: 1200px;
+}
+
+*{ box-sizing:border-box; }
+html, body{ height:100%; }
+body{
+margin:0;
+font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+background: radial-gradient(1200px 600px at 10% 0%, #1a1e42 0%, var(--bg) 50%),
+linear-gradient(120deg, #11142d, #0b0e24);
+color: var(--text);
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+
+
+/* Container */
+.wrap{ max-width: var(--maxw); margin-inline:auto; padding: 20px; }
+
+
+/* HERO */
+header.hero{
+position: relative; overflow:hidden; border-radius: var(--radius);
+background: linear-gradient(145deg, rgba(106,225,255,.15), rgba(255,106,213,.12)),
+url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%236ae1ff"/><stop offset="100%" stop-color="%23ff6ad5"/></linearGradient></defs><g fill="none" stroke="url(%23g)" stroke-width="2" opacity="0.35">'+
+'<path d="M0 320 Q200 200 400 320 T800 320"/><path d="M0 280 Q200 160 400 280 T800 280"/><path d="M0 360 Q200 240 400 360 T800 360"/></g></svg>') center/cover no-repeat;
+box-shadow: var(--shadow);
+padding: clamp(24px, 6vw, 48px);
+margin-top: 24px;
+}
+.kicker{ text-transform: uppercase; letter-spacing: 2px; font-weight: 600; color: var(--accent1); font-size: .9rem; }
+.title{ font-size: clamp(28px, 5vw, 48px); line-height: 1.15; margin: 6px 0 10px; font-weight: 800; }
+.subtitle{ color: var(--muted); max-width: 70ch; }
+
+
+.cta-row{ display:flex; gap:12px; margin-top:18px; flex-wrap: wrap; }
+.btn{ appearance:none; border:none; cursor:pointer; padding: 12px 18px; border-radius: 14px; font-weight:600; }
+.btn.primary{ background: linear-gradient(135deg, var(--accent1), var(--accent2)); color:#0a0c1c; }
+.btn.ghost{ background: transparent; color: var(--text); outline: 1px solid rgba(255,255,255,.25); }
+
+/* GRID of cards */
+.grid{ display:grid; gap:16px; margin: 28px 0; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card{
+background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+border: 1px solid rgba(255,255,255,.08);
+border-radius: var(--radius);
+padding: 18px; box-shadow: var(--shadow);
+position: relative; overflow:hidden;
+backdrop-filter: blur(4px);
+}
+.card p{ margin: 0; color: var(--muted); }
+.badge{
+display:inline-flex; align-items:center; gap:8px; font-size:.85rem;
+padding:6px 10px; border-radius: 999px; font-weight:600; color:#0a0c1c;
+background: var(--accent3);
+}
+.badge .dot{ width:9px; height:9px; border-radius:50%; background:#0a0c1c; opacity:.6 }
+
+
+.icon{ font-size: 24px; }
+
+
+/* Do & Don't section */
+.twocol{ display:grid; grid-template-columns: 1fr; gap:16px; }
+@media (min-width: 800px){ .twocol{ grid-template-columns: 1fr 1fr; } }
+
+
+.list{ list-style:none; padding:0; margin:12px 0 0; }
+.list li{ display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border-radius:12px; }
+.list li + li{ margin-top:10px; }
+.list .ok{ background: rgba(122, 255, 168, .1); border:1px solid rgba(122,255,168,.3); }
+.list .no{ background: rgba(255, 122, 122, .08); border:1px solid rgba(255,122,122,.25); }
+
+
+/* Footer ribbon */
+.ribbon{
+margin: 24px 0 40px;
+background: linear-gradient(90deg, var(--accent3), var(--accent4), var(--accent2));
+color:#0a0c1c; font-weight:700; padding: 14px 18px; border-radius: 14px; text-align:center;
+box-shadow: var(--shadow);
+}
+
+footer{ color: var(--muted); text-align:center; font-size: .9rem; margin-bottom: 32px; }
+
+
+/* PRINT styles */
+@media print{
+body{ background: #fff; color:#111; }
+header.hero{ box-shadow:none; background: #f2f6ff; -webkit-print-color-adjust:exact; print-color-adjust: exact; }
+.card{ box-shadow:none; background: #fff; border-color:#e5e7f3; }
+.ribbon{ -webkit-print-color-adjust:exact; print-color-adjust: exact; }
+.btn, nav{ display:none !important; }
+.wrap{ max-width: 100%; padding: 0 8mm; }
+}
+
+
+/* Small helper classes */
+.muted{ color: var(--muted); }
+.mt-0{ margin-top:0 }
+.mt-2{ margin-top:12px }
+.mt-3{ margin-top:18px }
+.mt-4{ margin-top:24px }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="kicker">Stay Safe Online</div>
+<h1 class="title">Cyber Awareness Poster</h1>
+<p class="subtitle">Quick tips to protect your accounts, devices, and data. Share it with friends, your class, or put it up on a notice board!</p>
+<div class="cta-row">
+<button class="btn primary" onclick="window.print()">🖨️ Print Poster</button>
+<a class="btn ghost" href="#tips">View Tips ↓</a>
+</div>
+</header>
+<p class="mt-3"><span class="badge"><span class="dot"></span> Cyber hygiene matters</span></p>
+
+
+<!-- Tips grid -->
+<section id="tips" class="grid">
+<article class="card">
+<div class="icon">🔑</div>
+<h3>Use Strong Passwords</h3>
+<p>At least 12+ characters, mix UPPER/lowercase, numbers, and symbols. Avoid names, birthdays, and common words.</p>
+</article>
+<article class="card">
+<div class="icon">🛡️</div>
+<h3>Enable 2FA</h3>
+<p>Turn on Two‑Factor Authentication for email, social media, and banking to add an extra layer of security.</p>
+</article>
+<article class="card">
+<div class="icon">📫</div>
+<h3>Spot Phishing</h3>
+<p>Check the sender address, hover links before clicking, and never share OTPs or passwords over email/DMs.</p>
+</article>
+<article class="card">
+<div class="icon">🔒</div>
+<h3>Look for HTTPS</h3>
+<p>Only enter sensitive info on sites with <strong>https://</strong> and a lock icon in the address bar.</p>
+</article>
+<article class="card">
+<div class="icon">💻</div>
+<h3>Update Devices</h3>
+<p>Install OS and app updates promptly. Patches fix security bugs attackers rely on.</p>
+</article>
+<article class="card">
+<div class="icon">🧰</div>
+<h3>Back Up Data</h3>
+<p>Keep copies of important files in the cloud or an external drive to protect against ransomware and loss.</p>
+</article>
+<article class="card">
+<div class="icon">📵</div>
+<h3>Public Wi‑Fi Caution</h3>
+<p>Avoid banking/logins on open Wi‑Fi. Use your mobile hotspot or a trusted network when possible.</p>
+</article>
+<article class="card">
+<div class="icon">🧹</div>
+<h3>Clean Your Digital Footprint</h3>
+<p>Review app permissions, remove unused accounts, and limit what you share publicly.</p>
+</article>
+</section>
+<!-- Do & Don't -->
+<section class="twocol">
+<div class="card">
+<h3 class="mt-0">✅ Do</h3>
+<ul class="list">
+<li class="ok">Use a password manager to create & store unique passwords.</li>
+<li class="ok">Verify unexpected messages with the sender via another channel.</li>
+<li class="ok">Lock your screen and use device passcodes/biometrics.</li>
+<li class="ok">Report suspicious emails to your IT/helpdesk.</li>
+</ul>
+</div>
+<div class="card">
+<h3 class="mt-0">❌ Don't</h3>
+<ul class="list">
+<li class="no">Reuse the same password across multiple sites.</li>
+<li class="no">Click on shortened links from unknown sources.</li>
+<li class="no">Install cracked software or random browser extensions.</li>
+<li class="no">Share OTPs, PINs, recovery codes, or personal IDs.</li>
+</ul>
+</div>
+</section>
+<!-- Phishing checklist -->
+<section class="card mt-4">
+<h3 class="mt-0">🧠 5‑Step Phishing Check</h3>
+<ol class="mt-2">
+<li><strong>Sender:</strong> Is the address legit (not look‑alike)?</li>
+<li><strong>Urgency:</strong> “Act now or else” language?</li>
+<li><strong>Links:</strong> Hover to preview the real URL.</li>
+<li><strong>Attachments:</strong> Unexpected files? Don’t open.</li>
+<li><strong>Verify:</strong> Contact the org via official site/app.</li>
+</ol>
+</section>
+
+
+<div class="ribbon">Protect your identity • Think before you click • Update regularly • Share these tips</div>
+
+
+<footer>
+<div>© <span id="year"></span> Cyber Awareness • Designed for students & teams</div>
+<div class="muted">Customize the text → Print → Pin on your notice board 📌</div>
+</footer>
+</div>
+
+
+<script>
+// Set current year in footer
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
